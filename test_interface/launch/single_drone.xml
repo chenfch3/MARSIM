@@ -47,7 +47,7 @@
         <param name="drone_id" value="$(arg drone_id)"/>
         <remap from="~odom" to="/quad_$(arg drone_id)/$(arg odom_topic)"/>
         <remap from="~cmd_RPM" to="/quad_$(arg drone_id)/cmdRPM"/>
-        <remap from="~cmd_pose" to="/goal"/>
+        <remap from="~cmd_pose" to="/quad_$(arg drone_id)/goal"/>
         <!--/quad_$(arg drone_id)/pos_cmd  -->
         <remap from="~position_cmd" to="/quad_$(arg drone_id)/planning/pos_cmd"/>
         <param name="controller_rate" value="200"/>
@@ -77,6 +77,12 @@
         <param name="drone_id" value="$(arg drone_id)"/>
         <param name="mesh_resource" value="package://odom_visualization/meshes/yunque.dae"/>
     </node>
+
+    <!-- 发布静态TF变换 -->
+    <node pkg="tf" type="static_transform_publisher" name="world_to_quad_$(arg drone_id)_world_tf" 
+          args="$(arg init_x_) $(arg init_y_) $(arg init_z_) 
+                0 0 $(arg init_yaw) 
+                world /quad$(arg drone_id)/world 1000"/>
 
     <group if="$(arg use_gpu)">
 

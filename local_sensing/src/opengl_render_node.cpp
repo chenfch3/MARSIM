@@ -20,8 +20,8 @@
 using namespace Eigen;
 using namespace std;
 
-#define MAX_INTENSITY 1
-#define MIN_INTENSITY 0.1
+#define MAX_INTENSITY 255
+#define MIN_INTENSITY 199
 
 string file_name, pkg_path;
 std::ofstream myfile, collision_checktime_file;
@@ -668,7 +668,7 @@ void renderSensedPoints(const ros::TimerEvent& event)
     point_in_sensor.height = 1;
     point_in_sensor.is_dense = true;
 
-    std::string sensor_frame_id_ = "/sensor";
+    std::string sensor_frame_id_ = quad_name + "/sensor";
     pcl::toROSMsg(point_in_sensor, sensor_map_pcd);
     sensor_map_pcd.header.frame_id = sensor_frame_id_;
     sensor_map_pcd.header.stamp = time_stamp_;

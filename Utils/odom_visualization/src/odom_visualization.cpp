@@ -180,7 +180,7 @@ void odom_callback(const nav_msgs::Odometry::ConstPtr &msg) {
         pose_lidar.pose.position.y -= init_y;
         pose_lidar.pose.position.z -= init_z;
         pathROS.poses.push_back(pose_lidar);
-        pathROS.header.frame_id = quad_name + "world";
+        pathROS.header.frame_id = quad_name + "/world";
         pathPub.publish(pathROS);
     }
 
@@ -566,7 +566,7 @@ int main(int argc, char **argv) {
     trajPub = n.advertise<visualization_msgs::Marker>( "trajectory", 1000, true);
     sensorPub = n.advertise<visualization_msgs::Marker>( "sensor", 1000, true);
     meshPub = n.advertise<visualization_msgs::Marker>("robot", 1000, true);
-    heightPub = n.advertise<sensor_msgs::Range>(quad_name + "height", 1000, true);
+    heightPub = n.advertise<sensor_msgs::Range>(quad_name + "/height", 1000, true);
     Vis_ID_publisher = n.advertise<visualization_msgs::Marker>("drone_id", 1000);
     tf::TransformBroadcaster b;
     broadcaster = &b;

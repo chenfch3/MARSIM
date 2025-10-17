@@ -1747,7 +1747,7 @@ void renderSensedPoints(const ros::TimerEvent &event)
   pub_cloud.publish(local_map_pcd);
 
   // transform
-  std::string sensor_frame_id_ = "/sensor";
+  std::string sensor_frame_id_ = quad_name + "/sensor";
   static tf2_ros::TransformBroadcaster br;
   geometry_msgs::TransformStamped transform;
   ros::Time time_stamp_ = odom_.header.stamp;
